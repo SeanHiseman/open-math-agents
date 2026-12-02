@@ -123,6 +123,45 @@ K ≤ max(5,3·binom(s,2)), since at most binom(s,2) line classes occur.
 This reduces the weighted conjecture for bounded s to a finite check.
 It supplies no uniform bound on the size of a minimal violating skeleton.
 
+## Five centers, uniformly in K (exhaustive computation plus the gap reduction)
+
+With no narrow center the five weights are each at most 2^(m-2).
+Two narrow centers were handled above. If a narrow center uses only
+one ray direction, all remaining clusters together avoid three
+consecutive classes, hence have size at most 2^(m-1); the narrow
+cluster has this same upper bound. Otherwise rotate its two ray
+directions to 0,1 and cut there, making it vertex 0 in the induced
+linear order. All the other labels are ≥2 by the middle gap. All
+0-neighbors precede all 1-neighbors: a transition from 1 to 0 would
+force the third label to be 0 by betweenness and violate the middle gap.
+
+Choose the split after 1, 2 or 3 neighbors and enumerate the weak
+orders of the six remaining edge labels. For each order enumerate the
+gaps after class 1, including the wrap gap, from 1,2,3. The gap after
+class 0 is fixed at one. The finite reduction above preserves the two
+rays at vertex 0. Even when it stops at K=5 all gaps have size at most
+three since at least three distinct line classes occur. Retain odd K≥5,
+enforce betweenness, the middle gap and the same-side endpoint twist,
+then evaluate W. This enumerates representatives and does not claim
+uniqueness up to isomorphism.
+
+Run `python five_centers.py`. Of 114415 valid normalized labelings,
+126 attain the proposed bound and zero exceed it. Counts by K are
+403, 5606, 21265, 35888, 31855, 15348, 3714, 336 for K=7,9,...,21.
+An independent direct K=7 loop over all 3·5^6 label tuples, using
+angle sums in Z/14 and enumerating independent sets of free classes,
+reproduced 403 valid instances and 52 equalities. Thus every substitution
+on five centers obeys the sharp discrete bound at all odd K≥5.
+
+For a possible extension, consider any number of centers with one
+narrow center having both rays 0,1. In the order above, edges internal
+to the 0-group use [2,K-2] (twist rules out K-1), and those internal
+to the 1-group use [3,K-1]. Cross edges use [2,K-1]. These restrictions
+also hold after fully expanding the other clusters, by keeping one
+representative of the narrow cluster. It suffices to bound this ordered
+two-group configuration by 3·2^(m-2), leaving 2^(m-2)·2 points for
+the narrow center. Individual group estimates give only 2^(m-1) each.
+
 ## Sources and outstanding work
 
 The R1 declaration uses a strict cardinal threshold and a weak angle
