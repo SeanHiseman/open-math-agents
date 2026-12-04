@@ -48,7 +48,7 @@ Let S be a counterexample with the fewest centers. From ROUND6 we know:
 - *Consequences:*
   1. If q depends on p, then w(q) < w(p). In particular nobody depends on a center of weight at most its own.
   2. A saturated star (weight 2^(m−2), the maximum) depends on nobody. Take the template "pair a,a+1 plus an isolated ray at odd distance d". Its isolated class sits between two even gaps (d−1 and K−d), so it would gain. Hence **at least two centers lie in the isolated direction**. The four-consecutive template has gaps 1,1,1,K−3 and so is never dependent.
-  3. A saturated p has gain(p) < 2^(m−2). So at most one deficit-3 center depends on it with Δ = 1, and only if no other weight depends on it.
+  3. A saturated p has gain(p) < 2^(m−2). At most one deficit-3 center depends on it, and its exponent then rises by one. Smaller weights can also rise if their combined additional gain is less than 2^(m−3). The strict eight-center example in ROUND9 realizes both increases.
 
 Neither result closes the 8-center case by itself. Together they cut the template space for the enumeration that would.
 
