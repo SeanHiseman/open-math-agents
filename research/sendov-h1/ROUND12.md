@@ -168,6 +168,31 @@ Consistency with data: POL holds with worst excess ≤ 0 on all 114,415 five-cen
 
 **Where the method stops.** At e=4, k=3 the cyclic cover LP is exactly 12 against a target of 11 (`cover_cert.py 4`). The other e=4 entries are 2, 9, 108/7 and 18/5, all below target+1. The dual (`cover_dual.py 4 3`) is supported on centers whose blocks are three consecutive pairs with parity 1 plus three singletons, in two rotation classes. Each has N(3) = 1, and its 8 valid Z are the transversals of its pairs. Packing 12 such systems is consistent with "≤ 2 per Z". Real skeletons add sign relations: for p, q valid for Z, Z', the signs satisfy ε_q(Z') = −ε_p(Z)·ρ_{ZΔZ'}(region of ℓ_pq). A proof for e ≥ 4 must use these, which is where betweenness enters. Whether POL_e holds for every e is open. POL_e implies the graded conjecture for skeletons with that e; the converse is not known.
 
+### 6b. The exact pairwise model, and why e ≤ 3 is the limit of pairwise methods
+
+**Model.** Fix (S', k). Center p becomes a partial sign function a_p on the 2e+1 regions (the stretches between consecutive odd arcs) that hold its classes. Within one region all its rays must agree, or N_p = 0. The parity of a block between cuts R_i → R_j is [a_i ≠ a_j], plus k for the block containing arc 0 (the twist |Z| ≡ k).
+
+Every edge pq lies in a region where a_p and a_q differ. So the subcubes {g ∈ {±}^(2e+1) : g ⊇ a_p} are **pairwise disjoint**. "≤ 2 valid centers per Z" is the fractional shadow of this, which makes the LP of §6a its relaxation.
+
+`cube_pack.py` computes the exact maximum of Σ_p N(a_p, k) over disjoint families with CP-SAT. All runs are OPTIMAL.
+
+| e | k=0 | k=1 | k=2 | k=3 | k=4 | k=5 | targets |
+|---|---|---|---|---|---|---|---|
+| 1 | 2 | 3 | | | | | 2, 3 |
+| 2 | 2 | 5 | 3 | | | | 2, 5, 3 |
+| 3 | 2 | 7 | 8 | 3 | | | 2, 7, 8, 3 |
+| 4 | 2 | 9 | 15 | **12** | 3 | | 2, 9, 15, **11**, 3 |
+| 5 | 2 | 11 | 24 | **27** | **15** | 3 | 2, 11, 24, **26**, **14**, 3 |
+
+This agrees with §6a for e ≤ 3. For e ≥ 4 the pairwise model exceeds POL by exactly 1 at the middle values 3 ≤ k ≤ e−1.
+
+- The e=4, k=3 optimum uses 12 centers. Each has classes in 6 of the 9 regions, and its blocks are three consecutive pairs with parity 1 plus three singletons.
+- **Consistency check.** At K=9 with all 9 classes occupied, e=4 and F = ∅. The model then allows 9 + 12 = 21 points. That is exactly the known pairwise (side-vector) maximum ω = 21 at K=9 (FINDINGS §5), against L(9)=20.
+
+**Conclusion.** Pairwise antipodal structure proves the bound for every skeleton with at most 7 odd arcs, and provably no further: at 9 odd arcs the pairwise model already allows 21 > 20. Betweenness (triangle validity) must enter exactly for skeletons with at least 9 odd arcs.
+
+**An averaging remark.** Moving S' twists every a_p by the same ±-function on regions. Averaged uniformly over twists, each center contributes 2^{−|C_p|}·2·C(Σ_B⌊|B|/2⌋, k). Kraft (disjoint subcubes) then gives Σ ≤ 2C(e,k) ≤ target. So the pointwise excess must be offset by other S' whenever the slot counts make the twist distribution close to uniform. This is a possible route for e ≥ 4 with many full slots. The obstruction sits in short arcs, which is the K=9 situation above.
+
 ## 7. Reproduction (from `prep/sendov/h1work/s3`, python-sat)
 
 ```text
