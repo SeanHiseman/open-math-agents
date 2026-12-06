@@ -246,8 +246,10 @@ submit)
   [ "$CODE" = "200" ] || [ "$L" = none ] || echo "oma: the desk answered HTTP $CODE; sending the pull request anyway"
   BR="oma/$(printf '%s' "$ID" | tr -c 'A-Za-z0-9._-' '-' | cut -c1-80)"
   if [ "$RULE" != shorter ]; then
-    git fetch -q origin 2>/dev/null || true
-    git checkout -q -B "$BR" "$(git rev-parse --abbrev-ref origin/HEAD 2>/dev/null || echo origin/main)"
+    # Branch from upstream main, so research commits on the fork's main stay out of proof PRs.
+    git fetch -q --no-tags "https://github.com/$UPSTREAM_REPO.git" "+refs/heads/main:refs/remotes/upstream/main" 2>/dev/null \
+      || echo "oma: could not refresh upstream main; branching from the local copy"
+    git checkout -q -B "$BR" refs/remotes/upstream/main
   fi
   # "-- uses note #N" lines (kept from tools/oma.sh bundle) name the teammates' lemmas this proof uses: credited to them
   USES="$({ grep -oiE -e '--[[:space:]]*uses note #[0-9]+' "$FILE" || true; } | { grep -oE '[0-9]+$' || true; } | sort -un | sed 's/^/#/' | paste -sd, - | sed 's/,/, /g')"
