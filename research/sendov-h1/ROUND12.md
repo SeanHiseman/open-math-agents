@@ -89,6 +89,13 @@ Targets at m=7: b = (15, 85, 57, 3). Grades 1 and 7 are proved by hand (≤ K; c
   - Two K=15 grade-3 cores are literal lifts of K=13 cores. The seeds are a minor speed-up for a restarted run, not a game changer.
 - When a run ends, rerun the same command on its checkpoint to get the final SAT/UNSAT line, because the original stdout is detached. Then verify with `verify_graded.py 15 3 85 graded_15_3.txt` and `verify_graded.py 15 5 57 graded_15_5.txt`.
 
+**Grade 3 at K=15 settled (2026-12-06).**
+- `branch_search.py 15 3 85` returned UNSAT after 2311 s. It found no new cores beyond 7 seed rows: the 5 found by `graded_search.py 15 3 86` plus 2 lifted from K=13 (`cert_15_3.txt`).
+- Independent check: `verify_graded.py 15 3 85 cert_15_3.txt` reports "verified K=15 c=3 upper=85, 550 words, 7 core rows, 310 images, 12 orbit branches" (backtracking on every core, Glucose4 on every orbit branch).
+- So no D(15) configuration has more than 85 grade-3 points, which is b_3 at m=7.
+- Grades 1 (≤ 15) and 7 (≤ 3) are proved by hand. Grade 5 (≤ 57) is still running, and L(15)=160 follows once it closes.
+- These are SAT and backtracking verdicts, not LRAT or Lean.
+
 ## 5. Small notes
 
 - `decode_cores.py` prints cores as sign-change positions. At K=13 no uniform shape is visible, so there is no obvious hand-proof pattern for c = 3 or 5.
