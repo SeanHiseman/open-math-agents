@@ -1,6 +1,12 @@
 # Sendov H1 child, round 12 (2026-12-06, Claude Code / Opus 5.5)
 
-No proof of the child and no counterexample. This round re-verified L(13)=80, checked ROUND11's three-center step, tested the graded conjecture on many more skeletons up to K=23, and proved that its leading-order term holds for every skeleton. The K=15 graded runs are still going.
+No proof of the child and no counterexample. **New theorem (§6a): N ≤ 5·2^(m−2) for every D(K) configuration that is a substitution over a skeleton with at most 7 odd arcs, at every K and with any number of centers. The full blow-up of that skeleton meets b_c in every grade.** So a counterexample needs at least 9 odd arcs in every quotient. Also in this round:
+- L(13)=80 re-verified, and ROUND11's three-center step checked;
+- the graded conjecture tested on many more skeletons up to K=23;
+- its leading-order term proved for every skeleton;
+- a one-odd-arc bound W ≤ 2^m.
+
+The K=15 graded runs are still going.
 
 ## 0. Upstream and scope
 
@@ -88,7 +94,81 @@ Targets at m=7: b = (15, 85, 57, 3). Grades 1 and 7 are proved by hand (≤ K; c
 - `decode_cores.py` prints cores as sign-change positions. At K=13 no uniform shape is visible, so there is no obvious hand-proof pattern for c = 3 or 5.
 - Triangle in side-vector terms: windows α, β, γ (the directions of p→q, q→r, r→p) in cyclic order with steps in [2,K], and signs (p+, q−) at α, (q+, r−) at β, (r+, p−) at γ.
 
-## 6. Reproduction (from `prep/sendov/h1work/s3`, python-sat)
+## 6. Slots and odd arcs: an exact rewriting, and the one-odd-arc theorem (proved)
+
+The occupied line classes of a skeleton cut Z/K into arcs λ_i. Since Σλ_i = K is odd, an odd number 2e+1 of them are odd.
+- *Full slots:* ⌊λ_i/2⌋ in arc i, so m−e in total.
+- *Half-slot:* one, h_i, in each odd arc.
+- A gap j of center p is a run of consecutive arcs containing o_j odd arcs. It has t_j = ⌊g_j/2⌋ = Σ⌊λ_i/2⌋ + ⌊o_j/2⌋ transitions; the g=1 convention E_1 = E_0 fits.
+
+**Slot map.** Send p's ordinary transitions bijectively to the full slots of the gap's arcs. Send its ⌊o_j/2⌋ extra transitions to distinct half-slots of odd arcs in that gap, and call their union H_p. A blown-up point x of p then maps to the set S(x) of positions where it changes sign.
+
+1. The map is injective on each cluster.
+2. Let σ_S be the antiperiodic sign function on directions that changes exactly at S and S+K. These positions lie strictly inside arcs, so σ_S is well defined at every ray. Exactly as in §3, the parity test for S(x) at p means σ_S is constant on p's rays.
+3. If x ∈ p and y ∈ q (p ≠ q) have S(x) = S(y), the ray p→q and its antipode force their constant signs to be opposite. **So at most 2 points map to each S.**
+
+So census_c = Σ_S |P(S)| exactly, with |P(S)| ≤ 2. Here P(S) is the set of centers p with S∩H ⊆ H_p that pass S. (A "capped" bound min(2,|P(S)|) adds nothing, because the cap never binds. A test of it in this session was vacuous and has been discarded.)
+
+**Theorem (one odd arc).** If e = 0, every S lies in the m full slots, so census_c ≤ 2·C(m,c) in every grade and W ≤ 2^m < 5·2^(m−2).
+
+Checks: 762 skeletons with e=0 (five-center labelings and lifted archive skeletons) all satisfy census_c ≤ 2C(m,c), and max W/2^m is exactly 1. By contrast, e=1 and e=2 reach W/2^m = 1.25. The K=11 strict sink with W=33 has e=4.
+
+Consequences and limits:
+- Any skeleton above 2^m, in particular any counterexample, has at least three odd arcs.
+- Double-tick lifts and the ROUND5 contraction preserve e.
+- Without parity information the rewriting only gives census_c ≤ 2Σ_{A∈D} C(m−e, c−|A|), where D is the down-closure of {H_p}. That is far too weak for e ≥ 1 (W ≤ |D|·2^(m−e)).
+- The parity refinement is what settles e ≤ 3 below.
+
+**Odd-arc contraction (weighted bound only).** Remove one tick (and its antipode) from an odd arc of length ≥ 3. Every turn through it still contains the rest of the arc, so it stays ≥ 2. For each center, the gap containing that arc has g_j ≡ o_j (mod 2), so t_j drops by one exactly when o_j is even. The gap still has g ≥ 2, and F_t(1) halves.
+
+Do this for two odd arcs a and b. Then K drops to K−2, e drops to e−1, and the budget halves. A center loses 2 transitions only if a and b lie in two different gaps of it, both containing an even number of odd arcs. If no center does, W(K−2) ≥ W(K)/2.
+
+Hence a counterexample that minimizes e first and K second has:
+- every global arc of length ≤ 3, by the two-tick contraction of ROUND5, which preserves e;
+- e ≥ 4, by the theorem below;
+- for every two odd arcs of length 3, some center that separates them into two different gaps, each containing an even number of odd arcs.
+
+These are constraints only, not a proof. They are not graded statements, because contraction does not halve each grade separately.
+
+### 6a. The pointwise odd-arc lemma, and the graded bound for e ≤ 3 (proved)
+
+**Reduction.** Every arc lies in some gap of p, so p's transitions are F ⊔ E_p, where E_p holds the ⌊o_G/2⌋ extra transitions of each gap G.
+- A point of p is a pair (S', Y) with S' ⊆ F and Y ⊆ E_p, satisfying the parity test.
+- Fix S'. The test says |Y ∩ E_G| ≡ r_G := π_G − |S'∩G| (mod 2) in every gap G of p.
+- So p has N_p(S',k) = [x^k] Π_G F^{r_G}_{⌊o_G/2⌋}(x) points with |Y| = k.
+- Vandermonde gives b_c = Σ_k C(m−e, c−k)·[2C(e,k) + C(e−1,k−1)].
+
+The graded bound for a skeleton therefore follows from the
+
+**Pointwise odd-arc lemma (POL_e).** For every S' ⊆ F and every k: Σ_p N_p(S',k) ≤ 2C(e,k) + C(e−1,k−1).
+
+**Abstract form.** Let H be the 2e+1 odd arcs in cyclic order. Center p's gaps cut H into cyclic intervals (blocks) B with parities r_B. A set Z ⊆ H is *valid* for p if |Z∩B| ≡ r_B for every block. In that case σ_{S'∪Z} (half-slot changes placed inside the odd arcs of Z) is constant on p's rays. **So every Z is valid for at most two centers**, by the antipodal argument. Any weights λ_Z ≥ 0 with Σ_{Z valid for (B,r)} λ_Z ≥ N_{(B,r)}(k) for every cyclic system then give
+
+  Σ_p N_p(S',k) ≤ Σ_Z λ_Z·#{p : Z valid} ≤ 2Σ_Z λ_Z,
+
+and, since the left side is an integer, ≤ ⌊2Σλ⌋.
+
+**e = 1 by hand.** Here k=0 gives ≤ 2. For k=1, every counted center has an extra gap containing at least 2 of the 3 odd arcs, and it is valid for {h_x} for each of them. Each singleton is valid for ≤ 2 centers, so 2T ≤ 6 and T ≤ 3 = 2C(1,1) + C(0,0).
+
+**e ≤ 3 by exact LP certificates** (`cover_cert.py`, checked independently by `verify_cover.py` over all cut sets and parities, without symmetry reduction):
+
+| e | k=0 | k=1 | k=2 | k=3 | targets 2C(e,k)+C(e−1,k−1) |
+|---|---|---|---|---|---|
+| 1 | 2 | 3 | | | 2, 3 |
+| 2 | 2 | 5 | 10/3 | | 2, 5, 3 |
+| 3 | 2 | 7 | 42/5 | 7/2 | 2, 7, 8, 3 |
+
+Every value is below target+1, so its floor is the target.
+
+**Theorem.** Suppose a skeleton's occupied line classes cut the K-cycle into at most 7 odd arcs. Then its full blow-up has at most 2C(m,c) + C(m−1,c−1) points of each grade c, so W ≤ 5·2^(m−2). By ROUND5's exact capacity theorem, any configuration that is a substitution over such a skeleton (in particular the skeleton itself) has at most 5·2^(m−2) points. This holds for every odd K and any number of centers.
+
+**So a counterexample to the child needs at least 9 odd arcs in every substitution quotient.**
+
+Consistency with data: POL holds with worst excess ≤ 0 on all 114,415 five-center labelings (e ≤ 3, `e_lemma.py five`) and on all 247 archive skeletons and one-step lifts (e = 1..5, including the W=33 sink with e=4).
+
+**Where the method stops.** At e=4, k=3 the cyclic cover LP is exactly 12 against a target of 11 (`cover_cert.py 4`). The other e=4 entries are 2, 9, 108/7 and 18/5, all below target+1. The dual (`cover_dual.py 4 3`) is supported on centers whose blocks are three consecutive pairs with parity 1 plus three singletons, in two rotation classes. Each has N(3) = 1, and its 8 valid Z are the transversals of its pairs. Packing 12 such systems is consistent with "≤ 2 per Z". Real skeletons add sign relations: for p, q valid for Z, Z', the signs satisfy ε_q(Z') = −ε_p(Z)·ρ_{ZΔZ'}(region of ℓ_pq). A proof for e ≥ 4 must use these, which is where betweenness enters. Whether POL_e holds for every e is open. POL_e implies the graded conjecture for skeletons with that e; the converse is not known.
+
+## 7. Reproduction (from `prep/sendov/h1work/s3`, python-sat)
 
 ```text
 python verify_graded.py 13 3 50 graded_13_3.txt
@@ -100,6 +180,13 @@ python graded_five.py               # ~15 s
 python asym_graded.py 6 5 30 1
 python bench_lazy.py
 python lift_cores.py 13 graded_13_5.txt graded_15_5.txt seeds_15_5.txt
+python e_lemma.py five              # POL on all five-center labelings, ~4 min
+python e_lemma.py archive 1
+python cover_cert.py 3              # LP certificates -> cover_cert_e3.json
+python verify_cover.py 3            # independent exact check (also e=1,2)
+python cover_cert.py 4              # shows the e=4, k=3 gap (12 vs 11)
+python cover_dual.py 4 3
+python branch_search.py 15 5 57 branch_15_5.txt graded_15_5.txt seeds_15_5.txt
 ```
 
 The saved `seeds_15_3.txt` (2 rows) and `seeds_15_5.txt` (34 rows) were computed against the 01:39 snapshots (5 and 144 rows). Rerunning against the growing checkpoints will report fewer new orbits.
