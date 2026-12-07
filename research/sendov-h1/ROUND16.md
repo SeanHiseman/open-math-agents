@@ -62,3 +62,34 @@ Thus the proposed grade bound is equivalent to `H_k≥(e−1) C(e−2,k−2)`. F
 At nine regions the inadmissible 12-word grade-three clique has `H₃=0`, while orderability requires at least six unused completions. At eleven regions, 27 grade-three words leave four unused completions against a requirement of twelve, and 15 grade-four words leave five against twelve. ROUND15 excludes these families by incompatible cut orders. For general `q`, a proof by this route must explain how those order constraints force enough empty completions, or bound the weighted sum of the deficits over all grades. On pairwise data alone the nine-region example already violates the required inequality.
 
 `python alternating_sections.py` checks every sparse word, in both seam conventions, for `q=5,7,9,11,13` (1,672 words). It enumerates actual completions and every rotated section, and verifies their multiplicities. Exact rational arithmetic checks the scalar estimate and the grade identities at `e=2,…,100`. These are consistency checks; the all-`e` result is the argument above. No Lean proof of this estimate or of H1 has been produced.
+
+## Which local order constraints can force the deficit?
+
+A face of the Boolean cube fixes all sign bits outside a set of free regions. The templates meeting one face restrict to disjoint subcubes of that face. Any two meeting templates agree wherever both are defined outside the face. Their reversal must therefore occur in one of its free regions. In a valid physical configuration the restricted boxes satisfy the unsigned order condition of ROUND15, with the free regions in cyclic order.
+
+**Three free regions.** The only unordered partition obstruction is a partition into two opposite singleton corners and three disjoint edges covering the other six corners. More precisely, a disjoint family in the three-cube admits a reversal sweep unless it is this five-box partition (including its symmetries). To check this, complete a partial partition by adding the uncovered singleton cells. There are 154 full partitions. Besides the single full box, every one has a coordinate fixed by all boxes except eight partitions of the stated five-box type. If there is a common fixed coordinate, split on it and use the sweeps of the two halves, exchanging the two contiguous blocks at that coordinate. In dimension two the same split exists for every nontrivial full partition since nonparallel full edges intersect. For all eight exceptional partitions the three-batch order constraints are inconsistent, and removing any one member makes them consistent. `verify_faces.py` exhaustively checks these finite assertions about the eight partitions.
+
+All 376 threshold families from ROUND15 contain such a full three-face. Exhaustive scanning used one orbit at nine regions and nine orbits at eleven regions. Thus a single universal five-box obstruction suffices for those graded bounds, even though the earlier certificate found cores of up to ten words.
+
+**Thirteen regions disprove the extension.** The three witness files give pairwise-separated families of 51 grade-three words, 41 grade-four words, and 18 grade-five words. Their respective limits are 50, 40, and 17. Every three-face admits an order sweep in each witness. The corresponding alternating-section deficits `H_k` are 10, 21, and 12, below the required 20, 30, and 20. The witnesses violate the proposed *local relaxation* only.
+
+| Grade | Smallest face with inconsistent orders in the stored witness | One such list of free coordinates (zero based) |
+|---|---:|---|
+| 3 | 5 | 0, 1, 2, 5, 10 |
+| 4 | 4 | 1, 4, 6, 11 |
+| 5 | 4 | 0, 3, 8, 10 |
+
+The grade-three witness passed every four-face: 11,699 four-face restrictions met at least three boxes, and restrictions to at most two boxes always admit orders. Nine of its words in the displayed five-face cannot be ordered.
+
+**The same obstruction to the proof method applies to total cardinality.** The 81-word family in `face_free_13_total4.txt` consists of the 51 grade-three words together with 13 grade-one and 17 grade-five words. All pairs separate. All 39,075 four-face restrictions meeting at least three boxes pass the order test, and hence every lower-dimensional restriction passes too. The same nine words still obstruct the displayed five-face. Since `L(13)=80`, separate order tests on faces of dimension at most four cannot prove even the ungraded cardinality bound. This family has no physical realization. A viable next step is to propagate a single edge's reversal region between different faces, or derive a global counting inequality for these shared choices.
+
+`verify_faces.py` independently regenerates valid side words by their change positions and verifies the witnesses' sizes and pairwise separations. It tests for the forbidden three-face by selecting two opposite corners and three possible edges and checking whether their outside bit requirements agree. The face-order test enumerates all common outside assignments, restricts to the free coordinates and uses a common-coordinate split or exhaustive order search. The finder `face_search.py` used the opposite approach of scanning the eight cells of every three-face and excluding discovered obstructions in a SAT search.
+
+```text
+python verify_faces.py
+python face_obstruction.py 9 3 12
+python face_obstruction.py 11 3 27
+python face_obstruction.py 11 4 15
+python face_search.py 13 3 51 new_13_3.txt
+python face_total.py 4 new_13_total4.txt
+```

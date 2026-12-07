@@ -4,7 +4,7 @@ from itertools import product
 from cliques import color_bound
 
 
-def threshold(q, grade, size):
+def templates(q, grade):
     words = []
     for bits in product((0,1),repeat=q):
         s = bits + tuple(x ^ (grade%2) for x in bits)
@@ -13,6 +13,11 @@ def threshold(q, grade, size):
         if sum(s[i] != s[i+1] for i in range(q)) != grade:
             continue
         words.append(tuple(sum(1<<i for i in range(q) if s[i] == s[i+1] == x) for x in (1,0)))
+    return words
+
+
+def threshold(q, grade, size):
+    words = templates(q, grade)
     adj = [sum(1<<i for i,(c,d) in enumerate(words) if a&d or b&c) for a,b in words]
 
     def expand(chosen, candidates):
