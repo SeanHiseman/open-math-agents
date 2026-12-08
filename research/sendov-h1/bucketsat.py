@@ -39,7 +39,7 @@ def minus_terms(k, n, c, p, rays):
             for d in (k + c - 1, k + c) if d in rays[p, q]]
 
 
-def search(k, n, plain):
+def build(k, n, plain):
     clauses, pool, label = encode(k, n)
     pairs = list(combinations(range(n), 2))
     rays = {}
@@ -79,6 +79,11 @@ def search(k, n, plain):
             else:
                 clauses.append(hits + [minus[p] for p in u])
                 clauses.append(hits + [-minus[p] for p in u])
+    return clauses, pool, rays, pairs
+
+
+def search(k, n, plain):
+    clauses, pool, rays, pairs = build(k, n, plain)
     print(f'K={k} N={n} plain={plain} vars={pool.top} clauses={len(clauses)}', flush=True)
     with Solver(name='cadical195', bootstrap_with=clauses) as solver:
         del clauses

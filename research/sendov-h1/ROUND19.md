@@ -72,10 +72,29 @@ These samples are biased toward extremal structure. Samples misled us before (th
   It would be enough for the induction.
 - **Any proof must use the size,** because the statement is false for small N. A local argument about one class cannot work on its own.
 
+## 7. Many failures, none extends (`bucket_enum.py 9 11 30 400`)
+
+This is an addendum from later the same day. All of it is computer checks.
+
+**Method.** The enumerator searches for N=11 failures under random label assumptions on 3 pairs, and blocks each labeling once it is found. Witnesses count as distinct when their symmetry invariants differ: sorted ray multisets, minimized over rotation and reflection of the direction circle. Distinct invariants imply that no rotation, reflection or relabeling maps one witness to another.
+
+**Results:**
+- **30 pairwise non-equivalent 11-point failures** turned up in 39 tries. They are in `bucket_cex_9_11_many.json`, with the log in `bucket_enum_9_11.log`.
+- **None of the 30 extends to 12 points.** One 12-point solver held each witness fixed by assumptions and tried every insertion position. Every call ended in a definite UNSAT, and the conflict budget was never hit.
+- **Independent check** (`half_bucket`, `check_all`, direct subset enumeration). All 30 are valid, use every class and fail BHL. They share the following:
+  - all 30 miss by exactly one point;
+  - the bucket splits are 5/6 or 4/7;
+  - every bad triple inside a part is a 3-flip;
+  - at every adjacent J, a mixed subset of at least 6 points compresses, so the Half Lemma holds at every adjacent J.
+- **K=7 control:** run exhaustively at K=7, N=7, the encoding has exactly 4 solutions, all with the same invariant. So the circulant witness is the only K=7 failure, up to symmetry, as far as this invariant can tell.
+- **Structure of the first witness, `bucket_cex_9_11.json`:**
+  - no proper subset fails BHL, so it is minimal;
+  - it contains no copy of the 9-point circulant;
+  - no rotation or reflection of the direction circle preserves it, other than the identity.
+
 ## Open
 
-- K = 9 for N = 12, …, 20, exactly. The current encoding lists all C(N, ⌈N/2⌉) subsets and already stalls at N = 12.
-- Do other 11-point K=9 failures extend? Only one witness was tried.
+- K = 9 for N = 12, …, 20, exactly. The current encoding lists all C(N, ⌈N/2⌉) subsets and stalls at N = 12 within 15 minutes.
 - A proof of large-N BHL.
 
 ## Reproduction (from `s3`)
@@ -88,9 +107,11 @@ python bucket_subsample.py 9 15
 python bucket_subsample.py 11 6
 python bucket_grow.py bucket_cex_9_11.json 120
 python bucket_grow_control.py
+python bucket_enum.py 9 11 30 400
+python bucket_verify_many.py bucket_cex_9_11_many.json
 ```
 
-Logs: `bucket_7_8to10.log`, `bucket_9_10to12.log`, `bucket_grow_9.log`.
+Logs: `bucket_7_8to10.log`, `bucket_9_10to12.log`, `bucket_grow_9.log`, `bucket_enum_9_11.log`, `bucket_9_12_long.log`.
 
 ## 6. Independent check of `bucket_cex_9_11.json`
 
