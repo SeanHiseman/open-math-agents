@@ -86,14 +86,15 @@ equivalently M(K) ≤ B(K), where M(K) is the largest configuration with no spli
   - **N=6 is UNSAT:** every 6-point configuration has a split-good class.
   - **N=7:** configurations without one exist (`hard_7_7.pkl`, `pairsplit_cex_7_7.pkl`).
   - **N=9 is SAT in 2 s.** `split_free_7_9.txt` holds the configuration. It was rechecked independently: all triangles are valid, and every class has a bad triple in one bucket part (parts 5/4, 4/5, 6/3, 4/5, 5/4, 4/5, 6/3).
-  - **N=8 and N=10:** no verdict within 15 minutes. N=10 was relaunched with a one-hour cap, writing to `split_free_7_10.txt`.
+  - **N=8:** no verdict within 15 minutes.
+  - **N=10:** no verdict within one hour (the 3600 s cap expired; `split_free_7_10.txt` holds only the header line, 711,078 clauses and 1,540 variables). Still open whether M(7) = 10.
 - **Conclusion: M(7) ≥ 9 against B(7) = 10.** Configurations with no split-good class get within one point of the extremal size. So "no split-good class ⇒ N ≤ B" is essentially as hard as H1, and **the split-good reduction is not an easier target by itself.** The stored samples at N = 8, 9, 10 all had split-good classes, but SAT finds exceptions, so samples are misleading here.
 - **What stays useful:** at N = B (K = 9, 11), every extremal configuration has 2 to 4 split-good classes. A proof could still try "N = B+1 ⇒ split-good class" by a *stability* argument that uses the size near-extremality, rather than a size bound for split-free configurations. That would need structure of near-extremal configurations, which nobody has yet.
 
 ## Plan for the next session
 
 0. **Settle the open runs if useful.**
-   - Has `split_free.py 7 10` finished? Read `s3/split_free_7_10.txt`. A SAT there means an extremal K=7 configuration with no split-good class.
+   - `split_free.py 7 10` timed out after one hour with no verdict. Only rerun it with a stronger encoding (for example symmetry breaking on the point order) or a better solver. A SAT there would mean an extremal K=7 configuration with no split-good class.
    - Finish `hl_data.py` (resumable) for the K=11 blow-up and the K=13 sources. Run it alone; it was killed for memory once.
 1. **Look for a selection rule in the data.** Work from `hl_bucket.json` and `hl_data.json`.
    - For which classes c is the bucket margin ≥ 0?
