@@ -14,7 +14,7 @@ SAT means some N-point D(K) configuration fails BHL. UNSAT means every one satis
 | 7 | 8, 9, 10 | UNSAT each | 3–7 s |
 | 9 | 10 | UNSAT | 74 s |
 | 9 | 11 | **SAT**, witness `bucket_cex_9_11.json` | 22 s |
-| 9 | 12 | no verdict (900 s cap) | |
+| 9 | 12 | no verdict (900 s cap); **UNSAT** on a 2,700 s rerun (`bucket_9_12_long.log`) | about 33 min |
 
 - **K=7 is settled:** BHL holds for every N ≥ 8. Since L(7) = 10, the only failing size at K=7 is N = 7.
 - **The K=9, N=11 witness** was verified independently (`half_bucket.split`, `bad_inside`, `check_all`; see §6):
@@ -94,7 +94,7 @@ This is an addendum from later the same day. All of it is computer checks.
 
 ## Open
 
-- K = 9 for N = 12, …, 20, exactly. The current encoding lists all C(N, ⌈N/2⌉) subsets and stalls at N = 12 within 15 minutes.
+- K = 9 for N = 13, …, 20, exactly. The current encoding lists all C(N, ⌈N/2⌉) subsets, and N = 12 already took about 33 minutes. Up to N = 12, the only failing size at K = 9 is N = 11. BHL is not monotone in N, so this does not settle larger N.
 - A proof of large-N BHL.
 
 ## Reproduction (from `s3`)
